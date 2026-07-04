@@ -1,0 +1,29 @@
+name: Auto Sync
+on:
+  schedule:
+    - cron: '0 6 * * 1'  # Monday 6am UTC
+  workflow_dispatch:
+
+jobs:
+  auto-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild wiki index
+        run: |
+          set -euo pipefail
+          if [ -f "scripts/promote-raw-notes.sh" ]; then
+            bash scripts/promote-raw-notes.sh || true
+          fi
+      - name: Commit index updates
+        run: |
+          set -euo pipefail
+          if [[ -n "$(git status --short)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "chore: auto-rebuild wiki index"
+            git push origin main
+          else
+            echo "No changes to commit"
+          fi

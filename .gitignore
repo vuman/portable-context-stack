@@ -1,0 +1,25 @@
+# Sensitive / system-specific files to keep out of every context repo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build/output
+*.pyc
+__pycache__/
+node_modules/
+
+# Hermes internal
+.hermes/
+
+# Temp
+tmp/
+*.tmp
+*.log

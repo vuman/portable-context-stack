@@ -1,0 +1,62 @@
+name: Wiki Lint
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'knowledge-base/wiki/**'
+      - 'knowledge-base/raw/**'
+      - 'LOADME.md'
+      - 'README.md'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'knowledge-base/wiki/**'
+      - 'knowledge-base/raw/**'
+      - 'LOADME.md'
+      - 'README.md'
+      - '.github/workflows/**'
+
+jobs:
+  wiki-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check wiki structure
+        run: |
+          set -euo pipefail
+          echo "Validating knowledge-base structure..."
+          if [ ! -d "knowledge-base/wiki" ]; then
+            echo "MISSING: knowledge-base/wiki/"
+            exit 1
+          fi
+          if [ ! -f "knowledge-base/wiki/_index.md" ]; then
+            echo "MISSING: knowledge-base/wiki/_index.md"
+          fi
+          echo "Wiki structure OK"
+
+      - name: Check sync scripts
+        run: |
+          set -euo pipefail
+          if [ -f "scripts/promote-raw-notes.sh" ]; then
+            bash -n scripts/promote-raw-notes.sh
+            echo "promote-raw-notes.sh syntax OK"
+          fi
+          if [ -f "scripts/health-check.sh" ]; then
+            bash -n scripts/health-check.sh
+            echo "health-check.sh syntax OK"
+          fi
+
+      - name: Check symlinks
+        run: |
+          set -euo pipefail
+          if [ -L "CLAUDE.md" ]; then
+            echo "CLAUDE.md symlink OK"
+          else
+            echo "MISSING: CLAUDE.md symlink"
+          fi
+          if [ -L "AGENTS.md" ]; then
+            echo "AGENTS.md symlink OK"
+          else
+            echo "MISSING: AGENTS.md symlink"
+          fi
