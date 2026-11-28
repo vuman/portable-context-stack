@@ -50,3 +50,31 @@ jobs:
             grep -qF "($(basename "$f"))" prompts/README.md || { echo "NOT INDEXED: $f"; fail=1; }
           done
           exit $fail
+      - name: Prompt headers match file numbers
+        run: |
+          set -euo pipefail
+          fail=0
+          for f in prompts/[0-9][0-9]-*.md; do
+            n=$(basename "$f" | cut -c1-2)
+            head -1 "$f" | grep -q "^# $n " || { echo "HEADER MISMATCH: $f"; fail=1; }
+          done
+          exit $fail
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relative links resolve
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, sys
+          bad = 0
+          for p in pathlib.Path('.').rglob('*.md'):
+              if '.git' in p.parts or 'templates' in p.parts: continue
+              for m in re.finditer(r'\]\(([^)#\s]+)(#[^)]*)?\)', p.read_text()):
+                  t = m.group(1)
+                  if re.match(r'^[a-z]+:', t): continue
+                  if not (p.parent / t).exists():
+                      print(f'BROKEN {p}: {t}'); bad = 1
+          sys.exit(bad)
+          PY

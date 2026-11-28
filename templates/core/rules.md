@@ -26,12 +26,19 @@ See `templates/wiki/page.md`. Front matter: `domain`, `claim`, `sources`, `last_
 | Librarian | `wiki/`, `out/` | `raw/`; `core/` without yes |
 | Auditor | `out/` reports | fix anything |
 
+## Data handling (EXAMPLE)
+| Domain | May be seen by |
+|---|---|
+| `personal`, `side-project`, `shared` | any tool the owner uses |
+| `work` | only tools approved for work data (no retention, workplace-approved) |
+| `consulting` | only tools the client contract allows |
+
 ## Hard rules
 - `raw/` append-only; manifest must match.
 - Secrets live in <secret store>, never here; the secret gate must pass before any commit.
 - Repo stays private.
 
 ## Corrections
-_One line per correction, newest at the bottom: `- YYYY-MM-DD: rule (origin)`. Supersede, never edit._
+_Standing rules only, after promotion from `corrections.md`: `- YYYY-MM-DD: rule (origin)`. Supersede, never edit._
 
 - YYYY-MM-DD: EXAMPLE: Keep my greeting and sign-off habits in drafts. (origin: owner)

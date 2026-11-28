@@ -1,4 +1,4 @@
-# 12 Voice guide
+# 13 Voice guide
 
 ## Goal
 `core/voice.md` describes how you actually write, built from real messages you sent, with optional tone pages per domain, and a small loop that keeps it accurate as you edit drafts.

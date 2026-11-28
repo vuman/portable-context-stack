@@ -1,4 +1,4 @@
-# EXAMPLE secret scanner config (prompt 13). Extends the scanner's default rules.
+# EXAMPLE secret scanner config (prompt 03). Extends the scanner's default rules.
 # Allowlist by PATH only, never by secret value.
 title = "context repo secret scan"
 
