@@ -1,4 +1,4 @@
-# EXAMPLE intake routing rules (prompt 01 -> prompt 04)
+# EXAMPLE intake routing rules (prompt 01 -> prompt 07)
 
 Ordered. First match wins. Every rule was stated by the owner; the gate never invents one.
 

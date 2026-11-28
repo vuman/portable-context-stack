@@ -12,49 +12,37 @@ This repo is the **framework**, not anyone's data. It gives you:
 
 ## The model in one screen
 
-| Layer | Path | Lifetime | Who writes |
-|---|---|---|---|
-| Core | `core/` (identity, voice, rules, attention, long-term-context) | Lifelong, slow | **You.** Agents only propose diffs. |
-| Staging | `raw/inbox/<domain>/` | Until the next promote | Any agent (write-back), the intake gate |
-| Raw | `raw/<domain>/<kind>/` + `raw/MANIFEST.sha256` | Append-only, forever | Promote step only |
-| Wiki | `wiki/<domain>/<kind>/` + generated `INDEX.md`, `wiki/log.md` | Synthesized, revised | Librarian agent |
-| Graph | `graph-out/<domain>/` (gitignored, derived) | Rebuilt weekly | Graph build step |
-| Out | `out/` (proposals, held items, audit reports) | Until you decide | Librarian, auditor, intake gate |
-| Logs | `decisions.md`, `corrections.md` (capture points) | Append-only | Any agent, on your words only |
-
 ```
 session / approval / correction
   -> logs + write-back  -> raw/inbox/<domain>/   (provenance required)
   -> nightly: intake gate -> promote -> secret-gated backup
   -> librarian -> wiki/<domain>/ -> lint -> your review
   -> weekly: graph rebuild -> graph-first lookup cites wiki pages
-  -> monthly: decision principles refresh, agent memory export
+  -> monthly: usage scorecard, principles refresh, agent memory export
 ```
 
-Full picture with a diagram: [`docs/architecture.md`](docs/architecture.md). The rules every agent follows: [`docs/operating-principles.md`](docs/operating-principles.md).
+Layers: `core/` (you only), `raw/` (append-only), `wiki/` (librarian), `out/` (proposals and held items), plus two logs (decisions, corrections). Domains are walled. Details and a diagram: [`docs/architecture.md`](docs/architecture.md). Rules every agent follows: [`docs/operating-principles.md`](docs/operating-principles.md).
 
 ## Adoption path
 
-Work through it in order. Each step is one prompt; each prompt ends with tests your agent must write and pass. Stop after any step and you still have something useful.
+Each step is one prompt; each prompt ends with tests your agent must write and pass. Full index: [`prompts/README.md`](prompts/README.md).
 
-| Stage | Prompts | You end up with |
+| Tier | Prompts | You end up with |
 |---|---|---|
-| **1. Foundation** (an afternoon) | `00` bootstrap, `01` domains, `02` provenance + lint, `03` promote | A private repo with layers, walls, append-only raw and a linter |
-| **2. Capture** | `07` write-back skill, `08` end-of-chat capture, `04` intake gate | Every agent files durable facts; your decision and correction logs flow in automatically |
-| **3. Synthesis** | `05` wiki librarian, `06` graph build + query, `12` voice guide | A cited wiki, graph-first lookup, drafts that sound like you |
-| **4. Judgment** | `11` decision model | Decision records and principles agents use to predict (never approve) your call |
-| **5. Operations** | `13` secret gate + backup, `14` nightly routine, `10` silent-producer check, `09` memory export, `15` local CI, `16` scheduling | A quiet nightly loop that only speaks when something needs you |
+| **1. Core** (an afternoon) | `00` bootstrap, `01` domains, `02` provenance + lint, `03` secret gate, `04` promote, `05` write-back + lookup | A private repo with walls, append-only raw, a secret gate, and agents that read and file the same way |
+| **2. Daily loop** | `06` librarian, `07` intake gate, `08` nightly + scheduling, `09` usage validation | A cited wiki, a quiet nightly run, and proof every agent reads and feeds the brain |
+| **3. Add-ons** | `10` graph, `11` outside chat + memory export, `12` decision model, `13` voice, `14` local CI | Graph-first lookup, capture from chat apps, decision prediction, your voice, merge evidence without hosted CI |
 
-Start here: [`prompts/README.md`](prompts/README.md). It has the preamble to paste before every prompt and the full prompt index.
+Getting your tools ready (Gemini, Meta, ChatGPT/Codex, Grok/Cursor, Claude, OpenCode, Perplexity, others): [`docs/tool-bootstrap.md`](docs/tool-bootstrap.md). Checking they actually use the brain: [`docs/usage-validation.md`](docs/usage-validation.md).
 
 ## Quick start
 
 1. Create a **private** repo for your data (for example `my-context`). Never make it public; it will hold your life.
 2. Copy `templates/` into it as the starting tree (or let prompt `00` do it).
-3. Open your agent in that repo and paste the preamble from [`prompts/README.md`](prompts/README.md), then [`prompts/00-bootstrap-repo.md`](prompts/00-bootstrap-repo.md).
+3. Open your agent in that repo (setup per tool: [`docs/tool-bootstrap.md`](docs/tool-bootstrap.md)), paste the preamble from [`prompts/README.md`](prompts/README.md), then [`prompts/00-bootstrap-repo.md`](prompts/00-bootstrap-repo.md).
 4. Answer the questions the prompt tells your agent to ask (your domains, timezone, scheduler, secret store).
 5. Review the agent's branch. Merge when its tests pass and you agree.
-6. Continue down the adoption path.
+6. Work through tier 1, then add tiers as you need them.
 
 ## What is deliberately not here
 
@@ -65,22 +53,9 @@ Start here: [`prompts/README.md`](prompts/README.md). It has the preamble to pas
 ## Repo layout (this framework)
 
 ```
-README.md                  you are here
-docs/
-  architecture.md          layers, flows, roles, mermaid diagram
-  operating-principles.md  approvals, loops and graphs, corrections, safety
-  migrating-from-v1.md     moving from the old script-based template
-prompts/
-  README.md                preamble + index; how to run a prompt with any agent
-  00..16-*.md              numbered build prompts
-templates/
-  AGENTS.md, LOADME.md     agent schema and chat-UI loader (EXAMPLE placeholders)
-  core/                    me, voice, rules, attention, long-term-context
-  logs/                    decisions.md, corrections.md
-  raw/                     raw-note, staging entry
-  wiki/                    page, decision record, principles page
-  out/                     intake-unsorted
-  config/                  domains, producers, routing rules, gitleaks allowlist hints
+docs/        architecture, operating principles, usage validation, tool bootstrap, migration from v1
+prompts/     README (preamble + tiered index) and prompts 00-14
+templates/   EXAMPLE-only skeletons (AGENTS.md, core/, logs/, raw/, wiki/, out/, config/, validation/)
 ```
 
 ## Universal handoff one-liner

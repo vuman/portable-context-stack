@@ -43,6 +43,9 @@ flowchart TD
         DEC[Decide-like-owner protocol] --> Q
     end
 
+    VAL[Usage validation<br/>probes + scorecard] -.fresh-session probes.-> Q
+    VAL -.write-back probe.-> SI
+    VAL --> OUT
     OUT -->|owner's yes| CORE
     OUT -->|owner's yes| WIKI
 ```
@@ -80,11 +83,12 @@ Other rules the domain map encodes:
 ## Flows
 
 ### 1. Capture
-- **Write-back** (prompt `07`): at the end of a session that produced something durable, the agent files one entry per domain into `raw/inbox/<domain>/` with `filed_by`, `source`, `date`.
+- **Write-back** (prompt `05`): at the end of a session that produced something durable, the agent files one entry per domain into `raw/inbox/<domain>/` with `filed_by`, `source`, `date`.
 - **Logs**: when the owner approves something, an agent appends a line to `decisions.md`; when the owner corrects an agent, a line to `corrections.md`. Only the owner's own words count.
-- **End-of-chat capture** (prompt `08`) and **monthly memory export** (prompt `09`) sweep what agents learned but did not file.
+- **Outside-chat capture** and **monthly memory export** (prompt `11`) sweep what chat-only tools and platform memories learned but did not file, through per-domain drop points.
+- **Front door** (optional, prompt `00`): a small shared folder outside the repo with the two logs, a domain list and a `sources.md` pointer map to where each domain's live data lives. Agents follow pointers; nothing is copied into it.
 
-### 2. Intake gate (nightly, prompt `04`)
+### 2. Intake gate (nightly, prompt `07`)
 Reads new log lines and backlog Done items since the last run and files them as raw inbox notes tagged `type: decision | correction | backlog-done`.
 
 - Routes by explicit domain terms only. **Never guesses.**
@@ -94,20 +98,23 @@ Reads new log lines and backlog Done items since the last run and files them as 
 - **Fails closed**: if the secret scanner is missing or finds anything, nothing is written and state does not advance.
 - First run marks existing lines as seen; backfill is explicit (`--since`).
 
-### 3. Promote (nightly, per domain, prompt `03`)
+### 3. Promote (nightly, per domain, prompt `04`)
 Moves inbox drops into `raw/<domain>/<kind>/`, appends hashes to the manifest, runs the secret gate, commits locally. One domain per run. Never edits an existing raw file. Undomained drops are listed, never guessed.
 
-### 4. Synthesis (prompt `05`)
+### 4. Synthesis (prompt `06`)
 The librarian agent turns new raw into wiki pages in the same domain, refreshes front matter and indexes, appends to `wiki/log.md`, and works on a review branch. A read-only auditor runs lint and writes a report to `out/`; it never fixes anything.
 
-### 5. Graph (weekly, prompt `06`)
+### 5. Graph (weekly, prompt `10`)
 Builds one knowledge graph per domain from a snapshot of `wiki/<domain>/` only, then canonicalizes (merges same-entity nodes by page title and `aliases:`, dedupes edges, idempotent). A query helper answers `query | explain | path` against one domain, prints wiki pages to cite, filters address-like nodes, and refuses to mix walled domains. A miss is logged to staging as a `graph miss`.
 
-### 6. Decision model (prompt `11`)
+### 6. Decision model (prompt `12`)
 High-signal decision and correction notes become **decision records** (`wiki/<domain>/decisions/`). Principles with confidence and evidence are distilled per domain. A monthly refresh (draft PR) fills outcomes, recounts evidence and proposes principle changes. Agents use the decide-like-owner protocol to **predict and recommend**; a prediction is never an approval.
 
-### 7. Operations (prompts `10`, `13`-`16`)
-A nightly chain runs intake -> per-domain sync and promote -> librarian ping -> silent-producer check -> backup push. Each step uses capped retries (cap 3) and is quiet until something needs the owner. A local CI fallback runs the same checks when hosted CI is unavailable.
+### 7. Operations and validation (prompts `02`, `03`, `08`, `09`, `14`)
+A nightly chain runs intake gate -> per-domain sync and promote -> allowlisted, secret-gated backup push -> librarian ping -> producer freshness check. Each step uses capped retries (cap 3) and is quiet until something needs the owner. Weekly and monthly jobs (graph rebuild, scorecard, decision refresh, memory export) run on one scheduler of your choice. A local CI fallback runs the same checks when hosted CI is unavailable.
+
+### 8. Usage validation (prompt `09`, [`usage-validation.md`](usage-validation.md))
+Fresh-session probes prove each agent **reads** (canary facts, citations of real wiki and raw paths, no-answer and wall probes) and **feeds** the brain (a write-back probe whose entry must pass lint and promote in a temp clone). Freshness per producer comes from provenance. A monthly scorecard speaks only when an agent is below threshold.
 
 ## Roles
 
@@ -130,6 +137,10 @@ One agent can hold several roles if your setup is small. Keep the write rules pe
 5. `core/rules.md` before writes, `core/voice.md` before drafts.
 6. Pages on demand. `raw/` only to check a source. Never bulk-load `raw/` or `core/private/`.
 
+## Data handling
+
+Each domain declares which AI providers or tools may see it (for example "work domains only on providers with no data retention"). The table lives in `core/rules.md` and in `AGENTS.md`; the tool matrix in [`tool-bootstrap.md`](tool-bootstrap.md) tells you which tools can reach which paths. A viewer such as a markdown note app should open `wiki/` (or one domain) only, never the whole repo, so `raw/` and `core/` are not casually edited.
+
 ## Platform memory vs repo
 
-The repo is the memory. Agent platform memory holds only operational preferences (paths, branch rules, report style). Personal facts are never copied into platform memory; the monthly export (prompt `09`) pulls anything durable out of it and into `raw/inbox/`.
+The repo is the memory. Agent platform memory holds only operational preferences (paths, branch rules, report style). Personal facts are never copied into platform memory; the monthly export (prompt `11`) pulls anything durable out of it and into `raw/inbox/`.

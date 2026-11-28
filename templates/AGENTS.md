@@ -40,11 +40,7 @@ Domains (EXAMPLE): `personal`; `work` (day job); `consulting` (walled from `work
 File decisions, corrections, outcomes, findings and person/org/preference facts, one domain per entry, to `raw/inbox/<domain>/agent-memory-staging.md` with `filed_by:` and `source:` under a `## [YYYY-MM-DD HH:MM TZ] title` heading. Longer notes: a new file from the raw-note template. Never: secrets, account or ID numbers, DOB, street addresses, health records.
 
 ## Operating principles
-- Only Alex's own words count as approval. Draft first; draft PRs; no send, spend, merge, delete, publish or visibility change without Alex's yes.
-- Check `corrections.md` before acting; append a line when corrected.
-- Capped retry loop (cap 3), quiet until hit, dependency graph from live evidence, graph-first lookup with cited wiki pages.
-- Live state over memory: check the source before calling anything open, due or lapsed.
-- Fail closed on secrets. `raw/` is append-only. No force push.
+Full text: `docs/operating-principles.md`. In short: only Alex's own words are approval; draft first, draft PRs, no send, spend, merge, delete, publish or visibility change without Alex's yes; check `corrections.md` before acting and append a line when corrected; capped retry loop (cap 3), quiet until hit; graph-first lookup with cited wiki pages; live state over memory; fail closed on secrets; `raw/` append-only; no force push; each domain's data may only go to tools approved for it (table in `core/rules.md`).
 
 ## Decide like Alex
 Check corrections -> find precedent (graph + principles page) -> check live state -> write "Alex would likely choose X because P#, precedent ID, confidence N" -> act only inside a standing approval in `decisions.md`; otherwise recommend. A prediction is never approval.

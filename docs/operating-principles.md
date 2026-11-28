@@ -15,7 +15,9 @@ Every agent and every generated job follows these. Copy them into your `AGENTS.m
 - Before recommending, drafting or acting, check `corrections.md` for a rule that already answers it. **A correction beats a principle and beats an earlier decision.**
 - When the owner corrects an agent, append one line in the same turn: `- YYYY-MM-DD | what the agent got wrong | the owner's rule now | ref | agent`.
 - Never edit or delete an old line. Supersede it with a new line that mentions the old one.
-- A correction that repeats (same rule twice, or an agent repeating a corrected miss) is proposed to the owner as a standing rule. Nothing is promoted without the owner's yes.
+- Every agent uses the exact line format. Lines written in another format are reformatted by one agent at the weekly run (original kept). The intake gate files each correction once.
+- A correction that repeats (same rule twice, or an agent repeating a corrected miss) is proposed to the owner as a standing rule; an approved promotion is noted in `decisions.md` and the log line gets "-> promoted <date>" appended. Nothing is promoted without the owner's yes.
+- `corrections.md` is the per-event log every agent reads; the Corrections section of `core/rules.md` holds only standing rules after promotion.
 
 ## Loops and graphs
 
@@ -35,6 +37,10 @@ Fast facts (status, dates, amounts, balances, positions, tracking, "is this stil
 - Never load, link or copy across walled domains.
 - Unsure of the domain: ask. Never guess, and never use `shared` to avoid choosing.
 - Published output of an isolated side project stays faceless, even though the private wiki may link it to you.
+
+## Data handling
+
+Know which provider sees which domain. Work domains go only to providers that meet the data terms the owner set for them; the table lives in `core/rules.md`. When unsure, keep the work domain out of the tool.
 
 ## Never write
 
