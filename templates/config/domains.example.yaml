@@ -1,0 +1,20 @@
+# EXAMPLE domain map input for prompt 01. Your agent turns this into scripts/domains.<ext>.
+# Keep the real file only in your PRIVATE repo: flag terms name real clients and colleagues.
+domains:
+  personal:     "Life, side projects, family, finances, tools, health goals."
+  work:         "Day job at Example Corp."
+  consulting:   "Second work relationship (Example Client LLC)."
+  side-project: "Example Channel: isolation folder of personal."
+  shared:       "Generic, domain-free facts (open-source tools, public articles)."
+kinds: [people, projects, orgs, topics, sources, decisions, answers]
+walled:
+  - [work, consulting]
+personal_siblings: [side-project]
+flag_terms:            # regex per domain; flagged when they appear in ANOTHER domain
+  work: "Example\\s?Corp|ProjectFalcon|VendorOne"
+  consulting: "Example\\s?Client"
+public_output_terms:   # must never appear in PUBLISHED output of the isolated domain
+  side-project: "Alex\\s+Example|alex-example\\.dev|Example\\s?Corp|Example\\s?Client"
+neutral_lines:
+  - "Day job: Engineer at Example Corp"
+mixed_raw: {}          # path -> {also_cited_by: [domains], why: "..."}; never a walled pair

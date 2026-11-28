@@ -1,5 +1,0 @@
-# Portable Context Stack — .githubignore
-# Template-internal paths that should not appear in a personal context repo once bootstrapped.
-
-template/
-scripts/template-*.sh
