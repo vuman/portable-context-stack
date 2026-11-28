@@ -1,6 +1,6 @@
 # Alex Example: voice
 
-<!-- EXAMPLE. Built from real sent writing (prompt 13). "Thin" is a valid choice: keep only what you need. -->
+<!-- EXAMPLE. Built from real sent writing (prompt 10). "Thin" is a valid choice: keep only what you need. -->
 
 ## Habits to keep (verbatim, never "corrected")
 - Greeting: `Hi <Name> -`   Sign-off: `-Alex`
@@ -28,4 +28,4 @@ Comparisons -> table. Lists -> bullets with a bold lead. Procedures -> numbered 
 Warm-ups, praise, hedging stacks, closing flourishes.
 
 ## Change log
-- YYYY-MM-DD: created from N samples (prompt 13).
+- YYYY-MM-DD: created from N samples (prompt 10).
