@@ -3,7 +3,7 @@
 <!-- EXAMPLE. Changing this file needs the owner's yes (agents propose a diff in out/). -->
 
 ## Wiki page schema
-See `templates/wiki/page.md`. Front matter: `domain`, `claim`, `sources`, `last_confirmed`, `status`. One concept per page under `wiki/<domain>/<kind>/`; kinds: people, projects, orgs, topics, sources, decisions, answers. Update before creating. Never hand-edit generated INDEX files.
+See `templates/wiki/SCHEMAS.md`. Front matter: `domain`, `claim`, `sources`, `last_confirmed`, `status`. One concept per page under `wiki/<domain>/<kind>/`; kinds: people, projects, orgs, topics, sources, decisions, answers. Update before creating. Never hand-edit generated INDEX files.
 
 ## Domains (EXAMPLE)
 | Domain | What | Walls |
@@ -39,6 +39,6 @@ See `templates/wiki/page.md`. Front matter: `domain`, `claim`, `sources`, `last_
 - Repo stays private.
 
 ## Corrections
-_Standing rules only, after promotion from `corrections.md`: `- YYYY-MM-DD: rule (origin)`. Supersede, never edit._
+_Standing rules only, after promotion from `ops/corrections.md`: `- YYYY-MM-DD: rule (origin)`. Supersede, never edit._
 
 - YYYY-MM-DD: EXAMPLE: Keep my greeting and sign-off habits in drafts. (origin: owner)

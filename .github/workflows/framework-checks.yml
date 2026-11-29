@@ -60,6 +60,10 @@ jobs:
           done
           exit $fail
 
+      - name: Template AGENTS.md carries the layout version block
+        run: |
+          head -5 templates/AGENTS.md | grep -q "Context layout version: [0-9]\{4\}-[0-9][0-9]-[0-9][0-9]\.[0-9]" || { echo "MISSING layout version block in templates/AGENTS.md"; exit 1; }
+
   links:
     runs-on: ubuntu-latest
     steps:

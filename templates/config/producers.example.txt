@@ -1,7 +1,0 @@
-# EXAMPLE producers registry (prompt 02) -> scripts/producers.txt
-# name | since (YYYY-MM-DD, start of grace) | window_days (optional, default 14)
-# Names match filed_by case-insensitively. Librarian and auditor are not listed (they do not write raw/).
-assistant-main | 2000-01-01
-coding-agent   | 2000-01-01
-chat-ui        | 2000-01-01 | 30
-intake-gate    | 2000-01-01 | 7

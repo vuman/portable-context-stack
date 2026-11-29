@@ -1,0 +1,33 @@
+# EXAMPLE input for the domain map (prompt 01) and producers registry (prompt 02).
+# Keep the real file only in your PRIVATE repo: flag terms name real clients and colleagues.
+domains:
+  personal: "Life, side projects, tools"
+  work: "Day job at Example Corp"
+  consulting: "Second work relationship"
+  side-project: "Isolation folder of personal"
+  shared: "Generic facts only"
+walled: [[work, consulting]]
+personal_siblings: [side-project]
+flag_terms:
+  work: "Example Corp|Project Falcon"
+  consulting: "Bluebird Ltd"
+public_output_terms:
+  side-project: "Alex Example|@alexexample"
+neutral_lines: ["Day job: Engineer at Example Corp"]
+mixed_raw: {}            # path -> {also_cited_by: [domains], why: "..."}; never a walled pair
+data_handling:           # who may see which domain
+  personal: any
+  work: "approved, no-retention tools only"
+routing_rules:           # ordered, first match wins; every rule stated by the owner
+  - {if: "address-like text", route: hold}
+  - {if: "names work and consulting terms", route: hold}
+  - {if: "own device at the office, no work business", route: personal}
+  - {if: "work term", route: "work (pointer)"}
+  - {if: "side-project term", route: side-project}
+  - {if: "office wording, no domain term", route: hold}
+  - {if: "anything else", route: personal}
+producers:               # name | since | window_days (default 14)
+  - assistant-main | 2000-01-01
+  - coding-agent | 2000-01-01
+  - chat-ui | 2000-01-01 | 30
+  - intake-gate | 2000-01-01 | 7
